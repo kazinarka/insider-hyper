@@ -1,0 +1,12 @@
+services:
+  insider-hyper:
+    build: .
+    container_name: insider-hyper
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    # Isolated outbound-only worker: no published ports, no traefik network.
+    # Exclude from the host's watchtower so it never touches this image.
+    labels:
+      - com.centurylinklabs.watchtower.enable=false

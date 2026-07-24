@@ -1,0 +1,24 @@
+# systemd unit — alternative to Docker.
+# Install:
+#   cargo build --release
+#   sudo cp target/release/insider-hyper /usr/local/bin/
+#   sudo mkdir -p /var/lib/insider-hyper && sudo cp .env /var/lib/insider-hyper/
+#   sudo cp insider-hyper.service /etc/systemd/system/
+#   sudo systemctl enable --now insider-hyper
+# Logs: journalctl -u insider-hyper -f
+[Unit]
+Description=Hyperliquid fresh-wallet margin watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/insider-hyper
+WorkingDirectory=/var/lib/insider-hyper
+EnvironmentFile=/var/lib/insider-hyper/.env
+Restart=always
+RestartSec=10
+DynamicUser=yes
+StateDirectory=insider-hyper
+
+[Install]
+WantedBy=multi-user.target
